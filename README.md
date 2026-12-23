@@ -14,7 +14,7 @@ MPPM(gamma=10) punishes variance hard, so the bot stays small:
 
 - Spot-long only, at most ~5% of equity total
   (BTC-USD 2.5%, ETH-USD 1.5%, SOL-USD 1.0%).
-- Buys in six small tranches per symbol instead of one lump.
+- Buys in ten small tranches per symbol instead of one lump.
 - Dip pause: no buying into a >0.6% slide from the recent peak.
 - Per-symbol stop-loss (-1.8%) and take-profit (+2.2%) from average entry,
   with no re-entry after an exit.

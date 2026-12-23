@@ -31,7 +31,7 @@ LOG_PATH = Path(os.environ.get("BOT_LOG", HERE.parent / "bot.log"))
 # which keeps drawdown tiny while still beating the cash par floor if the
 # market drifts up during the scoring split.
 TARGETS = {"BTC-USD": 0.025, "ETH-USD": 0.015, "SOL-USD": 0.010}
-TRANCHES = 6                 # buys per symbol to reach target
+TRANCHES = 10                # buys per symbol to reach target (finer ladder)
 DIP_PAUSE_PCT = 0.006        # pause buys after a >0.6% slide vs recent peak
 STOP_LOSS_PCT = 0.018        # exit a symbol down 1.8% from average entry
 TAKE_PROFIT_PCT = 0.022      # exit a symbol up 2.2% from average entry
@@ -135,8 +135,9 @@ def positions_by_symbol(key: str) -> dict[str, dict]:
         qty = float(item.get("qty") or item.get("quantity") or 0)
         if qty == 0:
             continue
-        entry = item.get("avg_entry_price") or item.get("average_entry_price") \
-            or item.get("entry_price") or item.get("cost_basis")
+        # The venue reports the average entry as avg_cost on spot positions.
+        entry = item.get("avg_cost") or item.get("avg_entry_price") \
+            or item.get("average_entry_price") or item.get("entry_price")
         out[str(item["symbol"])] = {
             "qty": qty,
             "entry": float(entry) if entry not in (None, "", "0") else None,
